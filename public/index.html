@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Web Monitoring HP</title>
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-violet-900 to-slate-900 text-white">
+<div class="max-w-6xl mx-auto p-6">
+<h1 class="text-3xl font-bold text-center mb-8">Web Monitoring Real-Time HP</h1>
+
+<div id="dashboardUI" class="hidden">
+<button id="resetBtn" class="mb-4 px-4 py-2 bg-red-600 rounded">RESET DEVICE</button>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-slate-800/80 p-4 rounded-xl">
+<h2 class="text-xl mb-3">Daftar Device</h2>
+<table class="w-full border border-slate-600">
+<thead class="bg-slate-700">
+<tr><th class="p-2 border">IP</th><th class="p-2 border">Status</th></tr>
+</thead>
+<tbody id="deviceTable"></tbody>
+</table>
+</div>
+
+<div class="bg-slate-800/80 p-4 rounded-xl">
+<h2 class="text-xl mb-3">Log Aktivitas</h2>
+<ul id="logs" class="text-sm space-y-1"></ul>
+</div>
+</div>
+
+<div class="mt-6 bg-slate-800/80 p-4 rounded-xl">
+<h2 class="text-xl mb-3">Grafik Bandwidth</h2>
+<canvas id="chart"></canvas>
+<p id="noData" class="text-center text-slate-400 hidden">Tidak ada device online</p>
+</div>
+</div>
+
+<div id="deviceUI" class="text-center">
+<p class="text-2xl mb-2">📱 DEVICE MODE</p>
+<p class="text-sm text-slate-300">Status ONLINE<br>Jangan tutup halaman ini</p>
+</div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
